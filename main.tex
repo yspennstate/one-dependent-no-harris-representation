@@ -1,0 +1,822 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[A 1-dependent sequence without Harris representation]{A 1-dependent sequence with no Harris recurrent Markov
+representation}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60G10, 60J05}
+\keywords{1-dependence, $\psi$-mixing, Harris recurrence, instantaneous function, Markov representation, finitely
+dependent coloring, small set}
+
+\begin{abstract}
+A strictly stationary sequence is an instantaneous function of a Markov chain $Y$ if it has the same law as
+$(f(Y_k))_{k\in\mathbb Z}$ for a Borel function $f$. Berbee and Bradley asked whether some strictly stationary
+$\psi$-mixing, or even 1-dependent, sequence is not an instantaneous function of any strictly stationary Harris
+recurrent Markov chain. We construct a strictly stationary 1-dependent sequence with values in $[0,1]$ that has no such
+representation. For every such chain there is a block length $h$ such that every finite-valued Borel function of $h$
+consecutive states takes the same value on two consecutive blocks with positive probability. Our sequence is built
+from independent copies of the 1-dependent 4-coloring of Holroyd and Liggett, split into additive shares, and for every
+$h$ a function of $h$ consecutive terms recovers a coloring whose values on consecutive blocks always differ.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $(\Omega,\mathcal F,\Pp)$ be a probability space, and write $\mathbb E$ for expectation. Let $\mathcal R$ be the
+Borel $\sigma$-field of $\mathbb R$. For a sequence $a=(a_i)_{i\in\mathbb Z}$ let $\theta a=(a_{i+1})_{i\in\mathbb Z}$ be its
+shift. A sequence $X=(X_k)_{k\in\mathbb Z}$ of random variables with values in a measurable space is \emph{strictly
+stationary} if $\theta X$ has the same law as $X$. For $-\infty\le a\le b\le\infty$ let
+$\mathcal F_a^b=\sigma(X_k:\ a\le k\le b)$. The sequence $X$ is \emph{1-dependent} if the $\sigma$-fields
+$\mathcal F_{-\infty}^j$ and $\mathcal F_{j+2}^\infty$ are independent for every $j\in\mathbb Z$.
+
+For two $\sigma$-fields $\mathcal A,\mathcal B\subseteq\mathcal F$ let
+\[
+\psi(\mathcal A,\mathcal B)=\sup\frac{|\Pp(A\cap B)-\Pp(A)\Pp(B)|}{\Pp(A)\Pp(B)},
+\]
+where the supremum is over $A\in\mathcal A$ and $B\in\mathcal B$ with $\Pp(A)\Pp(B)>0$. Put
+$\psi(n)=\sup_{j\in\mathbb Z}\psi(\mathcal F_{-\infty}^j,\mathcal F_{j+n}^\infty)$ for $n\ge1$. The sequence $X$ is
+\emph{$\psi$-mixing} if $\psi(n)\to0$ as $n\to\infty$~\cite[Section~2.1]{Bra05}. If $X$ is 1-dependent, then
+$\mathcal F_{j+n}^\infty\subseteq\mathcal F_{j+2}^\infty$ for $n\ge2$, so $\psi(n)=0$ for $n\ge2$ and $X$ is
+$\psi$-mixing. Bradley also uses $\psi^*(\mathcal A,\mathcal B)=\sup\Pp(A\cap B)/(\Pp(A)\Pp(B))$, over the same pairs
+$A,B$~\cite[(1.6)]{Bra05}. With $\psi^*(n)$ defined from it as $\psi(n)$ is from $\psi$, the sequence $X$ is
+\emph{$\psi^*$-mixing} if $\psi^*(n)\to1$~\cite[Section~2.1]{Bra05}. Since $1\le\psi^*(\mathcal A,\mathcal B)\le1+\psi(\mathcal A,\mathcal B)$, every
+$\psi$-mixing sequence is $\psi^*$-mixing.
+
+Let $Y=(Y_k)_{k\in\mathbb Z}$ be a strictly stationary sequence of real random variables, and let $\mu$ be the law of
+$Y_0$. The sequence $Y$ is a \emph{Markov chain} if for every $k\in\mathbb Z$ and every $B\in\mathcal R$,
+\[
+\Pp\bigl(Y_{k+1}\in B\bigm|Y_j,\ j\le k\bigr)=\Pp\bigl(Y_{k+1}\in B\bigm|Y_k\bigr)\quad\text{almost surely.}
+\]
+Let $\mathbb N=\{1,2,\dots\}$, and let $\kappa(x,\cdot)$, $x\in\mathbb R$, be a regular conditional distribution of
+$(Y_1,Y_2,\dots)$ given $Y_0=x$, a probability on $(\mathbb R^{\mathbb N},\mathcal R^{\mathbb N})$. For a point
+$y=(y_1,y_2,\dots)$ of $\mathbb R^{\mathbb N}$ we write $y_n$ for its coordinates. Following
+Bradley~\cite[Section~3.2]{Bra05}, the strictly stationary Markov chain $Y$ is \emph{irreducible} if for $\mu$-almost
+every $x\in\mathbb R$,
+\begin{equation}\label{eq:irr}
+\text{for every }B\in\mathcal R\text{ with }\mu(B)>0\text{ there is }n\ge1\text{ with }
+\kappa\bigl(x,\{y:\ y_n\in B\}\bigr)>0,
+\end{equation}
+and it is \emph{Harris recurrent} if for $\mu$-almost every $x$,
+\begin{equation}\label{eq:harris}
+\text{for every }B\in\mathcal R\text{ with }\mu(B)>0,\quad
+\kappa\bigl(x,\{y:\ y_n\in B\text{ for infinitely many }n\ge1\}\bigr)=1 .
+\end{equation}
+These are~\cite[(3.3) and (3.4)]{Bra05}. Condition~\eqref{eq:harris} implies~\eqref{eq:irr} at the same $x$. Indeed,
+if $\kappa(x,\{y:\ y_n\in B\})=0$ for every $n\ge1$, then the event that $y_n\in B$ for some $n\ge1$ has
+$\kappa(x,\cdot)$-probability zero, and so does the event in~\eqref{eq:harris}, which is contained in it.
+
+A strictly stationary real sequence $X$ is \emph{representable as an instantaneous function} of a strictly stationary
+Harris recurrent Markov chain if $X$ has the same law on $(\mathbb R^{\mathbb Z},\mathcal R^{\mathbb Z})$ as
+$(f(Y_k))_{k\in\mathbb Z}$ for some real strictly stationary Harris recurrent Markov chain $Y$ and some Borel function
+$f:\mathbb R\to\mathbb R$~\cite[Section~3.3]{Bra05}. Bradley's survey states the following problem, first posed by
+Berbee and Bradley~\cite{BB84}.
+
+\begin{quote}
+\textbf{Question~6} \cite[Section~3.3, p.~122]{Bra05}. Does there exist a strictly stationary $\psi$-mixing (or perhaps
+even 1-dependent) sequence which cannot be represented as an instantaneous function of a strictly stationary, Harris
+recurrent Markov chain?
+\end{quote}
+
+The answer is yes, in the 1-dependent form.
+
+\begin{theorem}\label{thm:main}
+There is a strictly stationary 1-dependent sequence $X=(X_k)_{k\in\mathbb Z}$ of random variables with values in
+$[0,1]$ that is not representable as an instantaneous function of a strictly stationary Harris recurrent Markov chain.
+Equivalently~\cite[Theorem~3.5]{Bra05}, there are no strictly stationary irreducible real Markov chain $Y$ and Borel function
+$f:\mathbb R\to\mathbb R$ such that $(f(Y_k))_{k\in\mathbb Z}$ has the same law as $X$. In particular $X$ is
+$\psi$-mixing, with $\psi(n)=0$ for every $n\ge2$.
+\end{theorem}
+
+By~\cite[Theorem~3.5]{Bra05}, irreducibility and Harris recurrence are equivalent for strictly stationary Markov chains.
+The proof below establishes the irreducible form directly, using only~\eqref{eq:irr}, which Harris recurrence implies.
+Periodic chains are allowed.
+
+\subsection*{What is new}
+Berbee and Bradley~\cite{BB84} and Bradley~\cite{Bra93} construct strictly stationary sequences that are
+$\psi^*$-mixing, with a very fast rate of convergence of $\psi^*(n)-1$ to $0$, and that are not representable as an
+instantaneous function of a strictly stationary Harris recurrent Markov chain. In the construction of~\cite{Bra93} the
+mixing rate can be made arbitrarily fast, short of $m$-dependence. Both are mentioned
+in~\cite[Section~3.3, p.~122]{Bra05}. Since $\psi^*$-mixing controls only the upper ratio
+$\Pp(A\cap B)/(\Pp(A)\Pp(B))$ and is weaker than $\psi$-mixing, these examples do not answer Question~6. What is new here is 1-dependence, which is the strongest form of the question.
+Our sequence takes uncountably many values, and its marginal law has no atoms (Remark~\ref{rem:scope}).
+
+For colorings there is a finite-state analogue. Holroyd and Liggett~\cite[Proposition~3]{HL}, presenting a result of
+Schramm, show that no stationary finitely dependent coloring is a function of a stationary Markov chain on a finite
+state space. Together with their 1-dependent 4-coloring, this answers in the negative, for finite-state chains, a question of de~Valk~\cite[Problem~8]{dV}, as recorded in~\cite{HL}: whether
+every 1-dependent process is a function of a Markov chain. On an uncountable state space every stationary process is
+such a function, with $Y_k=(\dots,X_{k-1},X_k)$~\cite{HL}; Question~6 asks for a Harris recurrent chain. Our sequence
+is built from the 1-dependent 4-coloring of~\cite{HL}, but the chains it rules out are irreducible chains on $\mathbb R$.
+
+\subsection*{Idea of the proof}
+The proof has an obstruction and a construction. The obstruction (Proposition~\ref{prop:repeat}) says that every
+strictly stationary irreducible real Markov chain $Y$ has a block length $h\ge1$ with the following property. For
+every finite set $\Lambda$ and every Borel map $F:\mathbb R^h\to\Lambda$, the labels $F(Y_0,\dots,Y_{h-1})$ and
+$F(Y_h,\dots,Y_{2h-1})$ of two consecutive blocks are equal with positive probability. The length $h$ depends on $Y$
+only, not on $F$. It comes from a small set: a set $C$ of positive stationary measure from which the $h$-step
+transition probabilities are bounded below by a multiple of one probability $\nu$. The law of the three states
+$(Y_0,Y_h,Y_{2h})$ is then bounded below by a multiple of $\nu\otimes\nu\otimes\nu$. A short measure-theoretic argument
+(Lemma~\ref{lem:labels}) shows that two consecutive labels along a path drawn from $\nu\otimes\nu\otimes\nu$ agree with
+positive probability.
+
+The construction defeats every block length at once. For each $L\ge1$ we interleave $L$ independent copies of the
+1-dependent 4-coloring of Holroyd and Liggett~\cite{HL}. The result is an $L$-dependent sequence $\chi$ (Lemma~\ref{lem:chi}(c)) with
+$\chi_i\ne\chi_{i+L}$ for all $i$; the additive shares below restore 1-dependence. We split each $\chi_i$ into $L$ uniform additive shares in $\mathbb Z/4\mathbb Z$ and
+place the $k$-th share at time $i+k$. The sum of the appropriate shares over $L$ consecutive times gives $\chi_i$, and
+the next $L$ times give $\chi_{i+L}\ne\chi_i$. The observed shares of a vector that is not fully observed are jointly uniform and
+independent of $\chi$ and of the other share vectors (Lemma~\ref{lem:shares}), and this makes the sequence
+1-dependent. We take the independent product of these
+layers over all $L\ge1$ and encode it into one real variable by base-$5$ digits.
+
+Section~\ref{sec:markov} collects facts on stationary Markov chains and proves the existence of the small set.
+Section~\ref{sec:repeat} proves the obstruction. Section~\ref{sec:layer} builds one layer, Section~\ref{sec:product}
+takes the product and encodes it, and Section~\ref{sec:proof} proves Theorem~\ref{thm:main}.
+
+\section{Stationary Markov chains}\label{sec:markov}
+
+In this section $Y=(Y_k)_{k\in\mathbb Z}$ is a strictly stationary real Markov chain on $(\Omega,\mathcal F,\Pp)$, and
+$\mu$ is the law of $Y_0$. Since $\mathbb R$ is a standard Borel space, there is a Markov kernel $K$ on $\mathbb R$ that
+is a regular conditional distribution of $Y_1$ given $Y_0$. Thus $x\mapsto K(x,B)$ is Borel for every $B\in\mathcal R$,
+$K(x,\cdot)$ is a probability for every $x$, and
+\begin{equation}\label{eq:K}
+\Pp(Y_0\in A,\ Y_1\in B)=\int_A K(x,B)\,\mu(dx)\qquad(A,B\in\mathcal R).
+\end{equation}
+Let $K^0(x,\cdot)=\delta_x$ and $K^{n+1}(x,B)=\int K(x,dy)K^n(y,B)$. Let
+$\mu K^n(B)=\int\mu(dx)K^n(x,B)$.
+
+\begin{lemma}\label{lem:fdd}
+For every $n\ge0$ and every Borel function $g\ge0$ on $\mathbb R^{n+1}$,
+\[
+\mathbb E\,g(Y_0,\dots,Y_n)=\int\mu(dx_0)\int K(x_0,dx_1)\cdots\int K(x_{n-1},dx_n)\,g(x_0,\dots,x_n).
+\]
+Moreover $\mu K^n=\mu$ for every $n\ge0$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $n$. For $n=0$ both sides equal $\int g\,d\mu$. Assume the formula for some $n\ge0$. By strict
+stationarity $(Y_n,Y_{n+1})$ has the law of $(Y_0,Y_1)$, and $Y_n$ has law $\mu$. So for $A,B\in\mathcal R$,
+by~\eqref{eq:K},
+\[
+\Pp(Y_n\in A,\ Y_{n+1}\in B)=\int_AK(x,B)\,\mu(dx)=\mathbb E\bigl[\mathbf 1_A(Y_n)K(Y_n,B)\bigr].
+\]
+Hence $K(Y_n,B)$ is a version of $\Pp(Y_{n+1}\in B\mid Y_n)$. By the Markov property it is also a version of
+$\Pp(Y_{n+1}\in B\mid Y_j,\ j\le n)$. Let $A_0,\dots,A_{n+1}\in\mathcal R$. Conditioning on $\sigma(Y_j,\ j\le n)$ gives
+\[
+\Pp(Y_0\in A_0,\dots,Y_{n+1}\in A_{n+1})=\mathbb E\Bigl[\prod_{k=0}^n\mathbf 1_{A_k}(Y_k)\,K(Y_n,A_{n+1})\Bigr].
+\]
+The induction hypothesis, applied to $g(x_0,\dots,x_n)=\prod_{k\le n}\mathbf 1_{A_k}(x_k)K(x_n,A_{n+1})$, turns the right
+side into the integral in the statement for the indicator of $A_0\times\dots\times A_{n+1}$. The product sets form a
+$\pi$-system that generates the Borel sets of $\mathbb R^{n+2}$. So the law of $(Y_0,\dots,Y_{n+1})$ equals the measure
+in the statement, and the formula holds for every Borel $g\ge0$. Taking $g(x_0,\dots,x_n)=\mathbf 1_B(x_n)$ gives
+$\mu K^n(B)=\Pp(Y_n\in B)=\mu(B)$.
+\end{proof}
+
+For $x\in\mathbb R$ let $\mathbf Q_x$ be the probability on $(\mathbb R^{\mathbb N},\mathcal R^{\mathbb N})$ whose
+finite-dimensional laws are
+\[
+\mathbf Q_x(y_1\in B_1,\dots,y_n\in B_n)=\int K(x,dy_1)\int K(y_1,dy_2)\cdots\int K(y_{n-1},dy_n)\prod_{k=1}^n\mathbf
+1_{B_k}(y_k).
+\]
+These laws are consistent, so $\mathbf Q_x$ exists by Kolmogorov's extension theorem. The map $x\mapsto\mathbf Q_x(B)$
+is Borel for cylinder sets $B$, hence for all $B\in\mathcal R^{\mathbb N}$ by the monotone class theorem. Also
+$\mathbf Q_x(y_n\in B)=K^n(x,B)$. So $\mathbf Q_x$ is the law of the Markov chain with kernel $K$ started at $x$.
+
+\begin{lemma}\label{lem:kappa}
+There is a Borel set $N\subseteq\mathbb R$ with $\mu(N)=0$ such that $\kappa(x,\cdot)=\mathbf Q_x$ for every $x\notin N$.
+\end{lemma}
+
+\begin{proof}
+Fix $A\in\mathcal R$. For a cylinder set $B=\{y:\ y_1\in B_1,\dots,y_n\in B_n\}$, Lemma~\ref{lem:fdd} gives
+$\Pp(Y_0\in A,\ (Y_1,Y_2,\dots)\in B)=\int_A\mathbf Q_x(B)\,\mu(dx)$. Both sides are finite measures in $B$ and agree on
+the $\pi$-system of cylinder sets, so they agree on $\mathcal R^{\mathbb N}$. Thus $x\mapsto\mathbf Q_x$ is a regular
+conditional distribution of $(Y_1,Y_2,\dots)$ given $Y_0$. Let $\mathcal C$ be the countable family consisting of
+$\mathbb R^{\mathbb N}$ and of the sets $\{y:\ y_1\le q_1,\dots,y_n\le q_n\}$ with $n\ge1$ and rational
+$q_1,\dots,q_n$. It is a $\pi$-system and generates $\mathcal R^{\mathbb N}$. For each $B\in\mathcal C$ the functions
+$\kappa(\cdot,B)$ and $\mathbf Q_\cdot(B)$ are two versions of $\Pp((Y_1,Y_2,\dots)\in B\mid Y_0)$, so they agree outside
+a Borel $\mu$-null set $N_B$. Put $N=\bigcup_{B\in\mathcal C}N_B$. For $x\notin N$ the probabilities $\kappa(x,\cdot)$ and
+$\mathbf Q_x$ agree on $\mathcal C$, hence on $\mathcal R^{\mathbb N}$.
+\end{proof}
+
+\begin{lemma}\label{lem:absorbing}
+Assume that $Y$ is irreducible. There is a Borel set $E_1\subseteq\mathbb R$ with $\mu(E_1)=1$ such that $K(x,E_1)=1$
+for every $x\in E_1$, and such that for every $x\in E_1$ and every $B\in\mathcal R$ with $\mu(B)>0$ there is $n\ge1$ with
+$K^n(x,B)>0$.
+\end{lemma}
+
+\begin{proof}
+The set of $x$ at which~\eqref{eq:irr} fails is contained in a Borel $\mu$-null set $N'$. Let $N$ be as in
+Lemma~\ref{lem:kappa} and put $E_0=\mathbb R\setminus(N\cup N')$. Let $x\in E_0$ and $\mu(B)>0$. By~\eqref{eq:irr} there
+is $n\ge1$ with $\kappa(x,\{y_n\in B\})>0$, and $\kappa(x,\cdot)=\mathbf Q_x$, so $K^n(x,B)=\mathbf Q_x(y_n\in B)>0$.
+
+Let $E_1$ be the set of $x\in E_0$ with $K^n(x,\mathbb R\setminus E_0)=0$ for all $n\ge1$. It is Borel. For each $n$,
+Lemma~\ref{lem:fdd} gives $\int K^n(x,\mathbb R\setminus E_0)\,\mu(dx)=\mu(\mathbb R\setminus E_0)=0$, so
+$K^n(x,\mathbb R\setminus E_0)=0$ for $\mu$-almost every $x$. A countable intersection of $\mu$-full sets is $\mu$-full,
+so $\mu(E_1)=1$. Let $x\in E_1$. Then $K(x,\mathbb R\setminus E_0)=0$. For $n\ge1$,
+\[
+0=K^{n+1}(x,\mathbb R\setminus E_0)=\int K(x,dy)\,K^n(y,\mathbb R\setminus E_0),
+\]
+so $K^n(y,\mathbb R\setminus E_0)=0$ for $K(x,\cdot)$-almost every $y$. Intersecting over $n\ge1$, $K(x,\cdot)$-almost
+every $y$ lies in $E_0$ and has $K^n(y,\mathbb R\setminus E_0)=0$ for all $n\ge1$, that is, lies in $E_1$. So
+$K(x,E_1)=1$. The last property holds because $E_1\subseteq E_0$.
+\end{proof}
+
+We use the following terms from Meyn and Tweedie~\cite{MT}. Let $K_1$ be a Markov kernel on a set $E$ with a countably
+generated $\sigma$-field. For $x\in E$ and a measurable $B\subseteq E$ let $\tau_B=\min\{n\ge1:\ y_n\in B\}$ (with $\min\emptyset=\infty$), where
+$(y_n)_{n\ge1}$ is the chain with kernel $K_1$ started at $x$. The kernel $K_1$ is \emph{$\varsigma$-irreducible}, for a
+measure $\varsigma$ on $E$, if $\varsigma(B)>0$ implies that the chain started at $x$ has $\tau_B<\infty$ with positive
+probability, for every $x\in E$. If $K_1$ is $\varsigma$-irreducible for some $\varsigma$, then it has a \emph{maximal
+irreducibility measure} $\varphi$: $K_1$ is $\varphi$-irreducible, and every measure $\varsigma$ for which $K_1$ is
+$\varsigma$-irreducible is absolutely continuous with respect to $\varphi$~\cite[Proposition~4.2.2]{MT}. A
+measurable set $C\subseteq E$ is \emph{$\lambda$-small}, for a nonzero measure $\lambda$ on $E$, if there is $m\ge1$ with
+$K_1^m(x,B)\ge\lambda(B)$ for all $x\in C$ and all measurable $B\subseteq E$. If $K_1$ is $\varsigma$-irreducible with maximal
+irreducibility measure $\varphi$, then for every measurable $A$ with $\varphi(A)>0$ there are $m\ge1$ and a
+$\lambda$-small set $C\subseteq A$, with this $m$, such that $\varphi(C)>0$ and $\lambda(C)>0$~\cite[Theorem~5.2.2]{MT}.
+
+\begin{lemma}\label{lem:small}
+Assume that $Y$ is irreducible. There are an integer $h\ge1$, a Borel set $C\subseteq\mathbb R$ with $\mu(C)>0$, a
+probability $\nu$ on $\mathbb R$ with $\nu(C)=1$, and $\varepsilon\in(0,1]$ such that
+\begin{equation}\label{eq:minor}
+K^h(x,B)\ge\varepsilon\,\nu(B)\qquad(x\in C,\ B\in\mathcal R)
+\end{equation}
+and
+\begin{equation}\label{eq:mubound}
+\mu(B)\ge\mu(C)\,\varepsilon\,\nu(B)\qquad(B\in\mathcal R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $E_1$ be as in Lemma~\ref{lem:absorbing}, with the trace of $\mathcal R$, which is countably generated. Let $K_1$ be
+the restriction of $K$ to $E_1$, that is, $K_1(x,B)=K(x,B)$ for $x\in E_1$ and Borel $B\subseteq E_1$. Since
+$K(x,E_1)=1$ for $x\in E_1$, $K_1$ is a Markov kernel on $E_1$. By induction on $n$, $K^n(x,E_1)=1$ and
+$K_1^n(x,B)=K^n(x,B)$ for $x\in E_1$ and Borel $B\subseteq E_1$. Let $\mu_1$ be the restriction of $\mu$ to $E_1$. If
+$x\in E_1$, $B\subseteq E_1$ and $\mu_1(B)>0$, then Lemma~\ref{lem:absorbing} gives $n\ge1$ with $K_1^n(x,B)>0$, and the
+chain started at $x$ is in $B$ at time $n$ with positive probability. So $K_1$ is $\mu_1$-irreducible. Let $\varphi$ be
+its maximal irreducibility measure~\cite[Proposition~4.2.2]{MT}. By maximality $\mu_1$ is absolutely continuous
+with respect to $\varphi$, and $\mu_1(E_1)=1$, so $\varphi(E_1)>0$. We apply~\cite[Theorem~5.2.2]{MT} with $A=E_1$.
+It gives $m\ge1$, a nonzero measure $\lambda$ on $E_1$ and a Borel set $C\subseteq E_1$ with $\varphi(C)>0$,
+$\lambda(C)>0$ and $K^m(x,B)\ge\lambda(B)$ for all $x\in C$ and Borel $B\subseteq E_1$.
+
+We show $\mu(C)>0$. Since $\varphi(C)>0$ and $K_1$ is $\varphi$-irreducible, for every $x\in E_1$ the chain started at
+$x$ enters $C$ at some time $n\ge1$ with positive probability. So $\eta(x)=\sum_{n\ge1}2^{-n}K^n(x,C)$ is positive on
+$E_1$. By Lemma~\ref{lem:fdd}, $\int\eta\,d\mu=\sum_{n\ge1}2^{-n}\mu K^n(C)=\mu(C)$. As $\mu(E_1)=1$ and $\eta>0$ on
+$E_1$, the integral is positive.
+
+Put $h=m$ and $\varepsilon=\lambda(C)$. Then $0<\varepsilon\le K^m(x,C)\le1$ for $x\in C$. Let
+$\nu(B)=\lambda(B\cap C)/\lambda(C)$ for $B\in\mathcal R$. It is a probability with $\nu(C)=1$. For $x\in C$ and
+$B\in\mathcal R$ we have $K^h(x,B)\ge K^h(x,B\cap C)\ge\lambda(B\cap C)=\varepsilon\nu(B)$, which
+is~\eqref{eq:minor}. By Lemma~\ref{lem:fdd} and~\eqref{eq:minor},
+$\mu(B)=\int K^h(x,B)\,\mu(dx)\ge\int_C\varepsilon\nu(B)\,\mu(dx)=\mu(C)\varepsilon\nu(B)$, which is~\eqref{eq:mubound}.
+\end{proof}
+
+The construction of $h$, $C$, $\varepsilon$ and $\nu$ uses only the chain $Y$, through $\mu$, $K$ and $\kappa$. We fix these choices for the chain $Y$
+once and for all, before any function of $Y$ is considered.
+
+\section{Repeated labels on consecutive blocks}\label{sec:repeat}
+
+\begin{lemma}\label{lem:labels}
+Let $\nu$ be a probability on $\mathbb R$, let $\Lambda$ be a finite nonempty set, and let $H:\mathbb R\times\mathbb
+R\times\Lambda\to[0,1]$ be such that $H(\cdot,\cdot;\ell)$ is Borel for each $\ell\in\Lambda$ and
+$\sum_{\ell\in\Lambda}H(x,y;\ell)=1$ for all $x,y$. Then
+\[
+I=\sum_{\ell\in\Lambda}\iiint H(x,y;\ell)\,H(y,z;\ell)\,\nu(dx)\,\nu(dy)\,\nu(dz)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $\ell\in\Lambda$ and $y\in\mathbb R$ put
+\[
+a_\ell(y)=\int H(x,y;\ell)\,\nu(dx),\qquad b_\ell(y)=\int H(y,z;\ell)\,\nu(dz).
+\]
+These are Borel functions by Tonelli's theorem, and $I=\sum_\ell\int a_\ell(y)b_\ell(y)\,\nu(dy)$. Let
+$T(y)=\{\ell\in\Lambda:\ a_\ell(y)>0\}$. It is a Borel map into the finite set of subsets of $\Lambda$. Let $M$ be the
+probability on $\mathbb R\times\mathbb R\times\Lambda$ given by $M(dx,dy,\{\ell\})=H(x,y;\ell)\,\nu(dx)\,\nu(dy)$. Its
+marginal on the first two coordinates is $\nu\otimes\nu$, since $\sum_\ell H=1$.
+
+Suppose that $I=0$. Then for each $\ell$ the set $N_\ell=\{x:\ a_\ell(x)>0,\ b_\ell(x)>0\}$ has $\nu(N_\ell)=0$. We
+claim that for $M$-almost every $(x,y,\ell)$,
+\begin{equation}\label{eq:Mas}
+b_\ell(x)>0,\qquad x\notin N_\ell,\qquad a_\ell(y)>0 .
+\end{equation}
+Indeed, $M(\{b_\ell(x)=0\})=\sum_\ell\int\mathbf 1[b_\ell(x)=0]\,b_\ell(x)\,\nu(dx)=0$. Next,
+$M(\{x\in N_\ell\})=\sum_\ell\int_{N_\ell}b_\ell(x)\,\nu(dx)=0$. Finally
+$M(\{a_\ell(y)=0\})=\sum_\ell\int\mathbf 1[a_\ell(y)=0]\,a_\ell(y)\,\nu(dy)=0$. At a point where~\eqref{eq:Mas} holds,
+$a_\ell(x)=0$ because $b_\ell(x)>0$ and $x\notin N_\ell$. So $\ell\notin T(x)$ and $\ell\in T(y)$, and therefore
+$T(x)\ne T(y)$. The event $\{T(x)\ne T(y)\}$ does not involve $\ell$, so
+\[
+(\nu\otimes\nu)\bigl(\{(x,y):\ T(x)\ne T(y)\}\bigr)=M\bigl(\{T(x)\ne T(y)\}\bigr)=1 .
+\]
+On the other hand, if $x$ and $y$ are independent with law $\nu$, then $T(x)$ and $T(y)$ are independent and identically
+distributed with values in a set with $2^{|\Lambda|}$ elements. So
+\[
+(\nu\otimes\nu)\bigl(\{T(x)=T(y)\}\bigr)=\sum_{s\subseteq\Lambda}\nu(T=s)^2\ge2^{-|\Lambda|}>0,
+\]
+by the Cauchy--Schwarz inequality. This is a contradiction, so $I>0$.
+\end{proof}
+
+For a sequence $(y_k)$ and integers $a<b$ we write $y_{[a,b)}=(y_a,\dots,y_{b-1})$.
+
+\begin{proposition}\label{prop:repeat}
+Let $Y$ be a strictly stationary irreducible real Markov chain, and let $h$ be as in Lemma~\ref{lem:small}. For every
+finite set $\Lambda$ and every Borel map $F:\mathbb R^h\to\Lambda$,
+\[
+\Pp\bigl(F(Y_{[0,h)})=F(Y_{[h,2h)})\bigr)>0 .
+\]
+In particular this holds when $Y$ is Harris recurrent.
+\end{proposition}
+
+The length $h$ is fixed by $Y$ before $F$ is chosen.
+
+\begin{proof}
+For $\ell\in\Lambda$, $x\in\mathbb R$ and $B\in\mathcal R$ put
+\[
+A_\ell(x,B)=\int K(x,dx_1)\cdots\int K(x_{h-1},dx_h)\,\mathbf 1\bigl[F(x,x_1,\dots,x_{h-1})=\ell\bigr]\,\mathbf
+1_B(x_h).
+\]
+For $h=1$ this reads $A_\ell(x,B)=\mathbf 1[F(x)=\ell]\,K(x,B)$. Each $A_\ell$ is a sub-Markov kernel, that is, $A_\ell(x,\mathbb R)\le1$, and
+$\sum_\ell A_\ell(x,\cdot)=K^h(x,\cdot)$. By Lemma~\ref{lem:fdd} with $n=2h$, and by Fubini's theorem,
+\begin{equation}\label{eq:pA}
+p:=\Pp\bigl(F(Y_{[0,h)})=F(Y_{[h,2h)})\bigr)=\sum_{\ell\in\Lambda}\int\mu(dx)\int A_\ell(x,dy)\int A_\ell(y,dz).
+\end{equation}
+Here $x,y,z$ stand for $Y_0,Y_h,Y_{2h}$.
+
+\emph{A density for $A_\ell$.} Let $\rho(dx,dy)=\mu(dx)K^h(x,dy)$ and $\rho_\ell(dx,dy)=\mu(dx)A_\ell(x,dy)$, probabilities
+and subprobabilities on $\mathbb R^2$ with $\rho_\ell\le\rho$ and $\sum_\ell\rho_\ell=\rho$. By the Radon--Nikodym
+theorem there are Borel functions $g_\ell$ on $\mathbb R^2$ with $\rho_\ell=g_\ell\,\rho$. Then $0\le g_\ell\le1$ and
+$\sum_\ell g_\ell=1$ hold $\rho$-almost everywhere. Let $N_H$ be the Borel $\rho$-null set where this fails, and
+define
+\begin{equation}\label{eq:H}
+H(x,y;\ell)=g_\ell(x,y)\ \text{ if }(x,y)\notin N_H,\qquad H(x,y;\ell)=1/|\Lambda|\ \text{ if }(x,y)\in N_H .
+\end{equation}
+Then $H$ satisfies the hypotheses of Lemma~\ref{lem:labels}, and $\rho_\ell=H(\cdot,\cdot;\ell)\,\rho$. We claim that
+\begin{equation}\label{eq:Adens}
+A_\ell(x,dy)=H(x,y;\ell)\,K^h(x,dy)\quad\text{for all }\ell\in\Lambda\text{ and all }x\in E_2,
+\end{equation}
+where $E_2$ is a Borel set with $\mu(E_2)=1$, defined below. For $D_1,D_2\in\mathcal R$,
+\[
+\int_{D_1}A_\ell(x,D_2)\,\mu(dx)=\rho_\ell(D_1\times D_2)=\int_{D_1}\int_{D_2}H(x,y;\ell)\,K^h(x,dy)\,\mu(dx).
+\]
+As $D_1$ is arbitrary, $A_\ell(x,D_2)=\int_{D_2}H(x,y;\ell)K^h(x,dy)$ for $\mu$-almost every $x$. Let $E_2$ be the set
+of $x$ where this holds for all $\ell$ and all $D_2$ in the countable $\pi$-system
+$\{\mathbb R\}\cup\{(-\infty,q]:\ q\in\mathbb Q\}$. It is Borel and $\mu$-full. For $x\in E_2$ the two finite measures
+in~\eqref{eq:Adens} have the same total mass and agree on this $\pi$-system, which generates $\mathcal R$. So they are
+equal.
+
+\emph{The three-point formula.} We rewrite~\eqref{eq:pA} in three steps. First, the points $y\notin E_2$ do not
+contribute to~\eqref{eq:pA}, since
+\[
+\int\mu(dx)\,A_\ell(x,\mathbb R\setminus E_2)\le\int\mu(dx)\,K^h(x,\mathbb R\setminus E_2)=\mu(\mathbb R\setminus E_2)=0
+\]
+by Lemma~\ref{lem:fdd}. For $y\in E_2$, \eqref{eq:Adens} gives $\int A_\ell(y,dz)=\int H(y,z;\ell)K^h(y,dz)$. So the
+inner integral in~\eqref{eq:pA} may be replaced by $\varpi_\ell(y)=\mathbf 1_{E_2}(y)\int H(y,z;\ell)K^h(y,dz)$, a Borel
+function with values in $[0,1]$ (by the monotone class theorem, since $H(\cdot,\cdot;\ell)$ is Borel and $K^h$ is a
+Borel kernel). Second, for $x\in E_2$, \eqref{eq:Adens} gives $\int A_\ell(x,dy)\varpi_\ell(y)=\int
+H(x,y;\ell)K^h(x,dy)\varpi_\ell(y)$, and $\mu(\mathbb R\setminus E_2)=0$. Finally the factor $\mathbf 1_{E_2}(y)$ in $\varpi_\ell$
+can be dropped, since $0\le H\le1$ and $\int\mu(dx)K^h(x,\mathbb R\setminus E_2)=0$ by the display above. Hence
+\begin{equation}\label{eq:three}
+p=\sum_{\ell\in\Lambda}\int\mu(dx)\int K^h(x,dy)\int K^h(y,dz)\,H(x,y;\ell)\,H(y,z;\ell).
+\end{equation}
+
+\emph{Lower bound.} Let $G\ge0$ be Borel on $\mathbb R^3$. For $y\in C$, \eqref{eq:minor} gives $\int
+K^h(y,dz)G(x,y,z)\ge\varepsilon\int\nu(dz)G(x,y,z)$. This holds for indicators of Borel sets in $z$, hence for simple
+functions and, by monotone convergence, for all Borel $G\ge0$. In the same way~\eqref{eq:minor} for $x\in C$
+and~\eqref{eq:mubound} extend from sets to nonnegative Borel functions. Applying the three extensions in turn, and using
+$\nu(\mathbb R\setminus C)=0$,
+\begin{align*}
+\int\mu(dx)\int K^h(x,dy)\int K^h(y,dz)\,G
+&\ge\int_C\mu(dx)\int_C K^h(x,dy)\,\varepsilon\int\nu(dz)\,G\\
+&\ge\varepsilon^2\int_C\mu(dx)\int_C\nu(dy)\int\nu(dz)\,G\\
+&\ge\mu(C)\,\varepsilon^3\int_C\nu(dx)\int_C\nu(dy)\int\nu(dz)\,G\\
+&=\mu(C)\,\varepsilon^3\iiint G\,d\nu^{\otimes3}.
+\end{align*}
+With $G(x,y,z)=\sum_\ell H(x,y;\ell)H(y,z;\ell)$, \eqref{eq:three} gives $p\ge\mu(C)\varepsilon^3I$, where $I$ is the
+quantity of Lemma~\ref{lem:labels} for this $H$. By
+Lemma~\ref{lem:small}, $\mu(C)\varepsilon^3>0$, and by Lemma~\ref{lem:labels}, $I>0$. The last sentence of the
+statement holds because Harris recurrence implies irreducibility (Section~\ref{sec:intro}).
+\end{proof}
+
+\section{One layer}\label{sec:layer}
+
+Let $\mathbb G=\mathbb Z/4\mathbb Z$, an additive group with four elements, which we identify with $\{0,1,2,3\}$. A
+\emph{4-coloring} of $\mathbb Z$ is a sequence $(\zeta_j)_{j\in\mathbb Z}$ of random variables with values in $\mathbb G$
+such that almost surely $\zeta_j\ne\zeta_{j+1}$ for every $j$. Holroyd and Liggett call a process $k$-dependent if its
+restrictions to any two sets of indices at distance greater than $k$ are independent. With $k=1$ and the sets
+$\{j'\le j\}$ and $\{j'\ge j+2\}$ this gives 1-dependence in the sense of Section~\ref{sec:intro}.
+
+\begin{theorem}[{\cite[Theorem~1]{HL}}]\label{thm:HL}
+There exists a strictly stationary 1-dependent 4-coloring of $\mathbb Z$.
+\end{theorem}
+
+The theorem is due to Holroyd and Liggett. We fix the law $\mathbf H$ of such a coloring, a probability on
+$\mathbb G^{\mathbb Z}$.
+
+Fix an integer $L\ge1$. Let $\zeta^{(0)},\dots,\zeta^{(L-1)}$ be independent sequences, each with law $\mathbf H$. Let
+$U=(U_{i,k})_{i\in\mathbb Z,\ 0\le k\le L-2}$ be independent random variables, each uniform on $\mathbb G$, and
+independent of $\zeta^{(0)},\dots,\zeta^{(L-1)}$. When $L=1$ there are no $U_{i,k}$. Every $i\in\mathbb Z$ has a unique
+form $i=r+jL$ with $r\in\{0,\dots,L-1\}$ and $j=\lfloor i/L\rfloor$. Put
+\begin{equation}\label{eq:chi}
+\chi_i=\zeta^{(r)}_j\qquad(i=r+jL).
+\end{equation}
+For $i\in\mathbb Z$ define the \emph{share vector} $S_i=(S_{i,0},\dots,S_{i,L-1})\in\mathbb G^L$ by
+\begin{equation}\label{eq:shares}
+S_{i,k}=U_{i,k}\quad(0\le k\le L-2),\qquad S_{i,L-1}=\chi_i-\sum_{k=0}^{L-2}U_{i,k}.
+\end{equation}
+So $S_{i,0}+\dots+S_{i,L-1}=\chi_i$. For $L=1$, $S_{i,0}=\chi_i$. Place the $k$-th share of $S_i$ at time $i+k$: the
+\emph{layer} of order $L$ is the sequence $X^{(L)}=(X^{(L)}_t)_{t\in\mathbb Z}$ with values in $\mathbb G^L$ given by
+\begin{equation}\label{eq:layer}
+X^{(L)}_t=\bigl(S_{t,0},\,S_{t-1,1},\,\dots,\,S_{t-L+1,L-1}\bigr),
+\end{equation}
+so that the $k$-th coordinate of $X^{(L)}_t$ is $S_{t-k,k}$. For $v\in\mathbb G^L$ we write $v_k$ for its $k$-th
+coordinate, $0\le k\le L-1$. The \emph{decoder} $D_L:(\mathbb G^L)^L\to\mathbb G$ is
+\begin{equation}\label{eq:decoder}
+D_L(v^0,\dots,v^{L-1})=\sum_{k=0}^{L-1}v^k_k .
+\end{equation}
+
+\begin{lemma}\label{lem:chi}
+The sequence $\chi=(\chi_i)_{i\in\mathbb Z}$ has the following properties.
+\begin{enumerate}
+\item[(a)] It is strictly stationary.
+\item[(b)] Almost surely $\chi_{i+L}\ne\chi_i$ for every $i\in\mathbb Z$.
+\item[(c)] For every $t\in\mathbb Z$ the families $(\chi_i)_{i\le t-L}$ and $(\chi_i)_{i\ge t+1}$ are independent.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\Gamma:(\mathbb G^{\mathbb Z})^L\to\mathbb G^{\mathbb Z}$ be the interleaving map
+$\Gamma(z^{(0)},\dots,z^{(L-1)})_i=z^{(r)}_j$ for $i=r+jL$, so that $\chi=\Gamma(\zeta^{(0)},\dots,\zeta^{(L-1)})$. Given
+$z=(z^{(0)},\dots,z^{(L-1)})$, define $z'$ by $z'^{(r)}=z^{(r+1)}$ for $r\le L-2$ and $z'^{(L-1)}=\theta z^{(0)}$. We
+check that $\theta\Gamma(z)=\Gamma(z')$. Let $i=r+jL$. If $r\le L-2$, then $i+1=(r+1)+jL$, so
+$\Gamma(z)_{i+1}=z^{(r+1)}_j=z'^{(r)}_j=\Gamma(z')_i$. If $r=L-1$, then $i+1=0+(j+1)L$, so
+$\Gamma(z)_{i+1}=z^{(0)}_{j+1}=(\theta z^{(0)})_j=z'^{(L-1)}_j=\Gamma(z')_i$. The law of
+$(\zeta^{(0)},\dots,\zeta^{(L-1)})$ is $\mathbf H^{\otimes L}$. The map $z\mapsto z'$ permutes the $L$ factors and
+applies $\theta$ to one of them, and $\mathbf H$ is $\theta$-invariant, so the map preserves $\mathbf H^{\otimes L}$.
+Hence $\theta\chi=\Gamma(\zeta')$ has the law of $\Gamma(\zeta)=\chi$.
+
+(b) If $i=r+jL$, then $i+L=r+(j+1)L$, so $\chi_{i+L}=\zeta^{(r)}_{j+1}\ne\zeta^{(r)}_j=\chi_i$ almost surely. There are
+countably many $i$.
+
+(c) Fix $t$. For $r\in\{0,\dots,L-1\}$ put $q_r=\lfloor(t-r)/L\rfloor$. For $i=r+jL$, the inequality $i\le t-L$ means
+$j\le(t-r)/L-1$, that is $j\le q_r-1$. The inequality $i\ge t+1$ means $j>(t-r)/L$, that is $j\ge q_r+1$. So
+$(\chi_i)_{i\le t-L}$ is a function of the families $\mathcal L_r=(\zeta^{(r)}_j)_{j\le q_r-1}$, $0\le r\le L-1$, and
+$(\chi_i)_{i\ge t+1}$ is a function of the families $\mathcal R_r=(\zeta^{(r)}_j)_{j\ge q_r+1}$. For each $r$,
+$\mathcal L_r$ and $\mathcal R_r$ are independent, because $\zeta^{(r)}$ is 1-dependent. The pairs
+$(\mathcal L_r,\mathcal R_r)$, $0\le r\le L-1$, are independent of each other. Hence for events $A_r\in\sigma(\mathcal
+L_r)$ and $B_r\in\sigma(\mathcal R_r)$,
+\[
+\Pp\Bigl(\bigcap_r(A_r\cap B_r)\Bigr)=\prod_r\Pp(A_r\cap B_r)=\prod_r\Pp(A_r)\Pp(B_r)
+=\Pp\Bigl(\bigcap_rA_r\Bigr)\Pp\Bigl(\bigcap_rB_r\Bigr).
+\]
+The events $\bigcap_rA_r$ form a $\pi$-system that generates $\sigma(\mathcal L_0,\dots,\mathcal L_{L-1})$, and
+similarly for $\bigcap_rB_r$. By the $\pi$-$\lambda$ theorem these two $\sigma$-fields are independent, and (c)
+follows.
+\end{proof}
+
+For $c\in\mathbb G$ let $\Delta(c)=\{s\in\mathbb G^L:\ s_0+\dots+s_{L-1}=c\}$. It has $4^{L-1}$ elements.
+
+\begin{lemma}\label{lem:shares}
+(a) For every finite set $I\subseteq\mathbb Z$ and sets $B_i\subseteq\mathbb G^L$, $i\in I$,
+\[
+\Pp\bigl(S_i\in B_i\ \text{for all }i\in I\bigm|\chi\bigr)=\prod_{i\in I}\frac{|B_i\cap\Delta(\chi_i)|}{4^{L-1}}
+\quad\text{almost surely.}
+\]
+(b) Let $c\in\mathbb G$, let $J\subseteq\{0,\dots,L-1\}$ and let $v_k\in\mathbb G$ for $k\in J$. The number of
+$s\in\Delta(c)$ with $s_k=v_k$ for all $k\in J$ is $4^{L-1-|J|}$ if $J\ne\{0,\dots,L-1\}$, and is
+$\mathbf 1[v_0+\dots+v_{L-1}=c]$ if $J=\{0,\dots,L-1\}$.
+\end{lemma}
+
+\begin{proof}
+(a) For $c\in\mathbb G$ the map $\sigma_c:\mathbb G^{L-1}\to\Delta(c)$,
+$\sigma_c(u)=(u_0,\dots,u_{L-2},\,c-u_0-\dots-u_{L-2})$, is a bijection; its inverse forgets the last coordinate. By
+\eqref{eq:shares}, $S_i=\sigma_{\chi_i}(U_i)$ with $U_i=(U_{i,0},\dots,U_{i,L-2})$. The vectors $U_i$, $i\in I$, are
+independent, uniform on $\mathbb G^{L-1}$, and independent of $\chi$, since $\chi$ is a function of the
+$\zeta^{(r)}$. So for every event $\Theta\in\sigma(\chi)$, by Fubini's theorem,
+\[
+\Pp\bigl(\Theta\cap\{S_i\in B_i\ \forall i\in I\}\bigr)=\mathbb E\Bigl[\mathbf 1_\Theta\prod_{i\in I}
+\Pp\bigl(\sigma_c(U_i)\in B_i\bigr)\big|_{c=\chi_i}\Bigr],
+\]
+and $\Pp(\sigma_c(U_i)\in B_i)=|\sigma_c^{-1}(B_i)|/4^{L-1}=|B_i\cap\Delta(c)|/4^{L-1}$.
+
+(b) If $J$ is the full set, the only candidate is $s=v$, and it lies in $\Delta(c)$ exactly when $\sum_kv_k=c$.
+Otherwise pick $k^*\notin J$. The coordinates outside $J\cup\{k^*\}$ can be chosen freely, in $4^{L-1-|J|}$ ways, and
+then $s_{k^*}$ is the unique value with $\sum_ks_k=c$.
+\end{proof}
+
+\begin{proposition}\label{prop:layer}
+For every $L\ge1$ the layer $X^{(L)}$ is strictly stationary and 1-dependent. For every $i\in\mathbb Z$,
+\begin{equation}\label{eq:decode}
+D_L\bigl(X^{(L)}_i,\dots,X^{(L)}_{i+L-1}\bigr)=\chi_i,
+\end{equation}
+and almost surely
+$D_L(X^{(L)}_{[i,i+L)})\ne D_L(X^{(L)}_{[i+L,i+2L)})$ for every $i\in\mathbb Z$.
+\end{proposition}
+
+\begin{proof}
+We write $X=X^{(L)}$ in this proof.
+
+\emph{Decoding.} By~\eqref{eq:layer} the $k$-th coordinate of $X_{i+k}$ is $S_{i+k-k,k}=S_{i,k}$. So
+$D_L(X_i,\dots,X_{i+L-1})=\sum_kS_{i,k}=\chi_i$ by~\eqref{eq:shares}. Applying this at $i$ and at $i+L$, and using
+Lemma~\ref{lem:chi}(b), gives the last statement.
+
+\emph{Stationarity.} Let $(\theta U)_{i,k}=U_{i+1,k}$. By~\eqref{eq:shares} and~\eqref{eq:layer}, $X=\Phi(\chi,U)$ for a
+measurable map $\Phi$, and the $k$-th coordinate of $X_{t+1}$ is a fixed function of $\chi_{t+1-k}$ and
+$U_{t+1-k}$. So $\theta X=\Phi(\theta\chi,\theta U)$. The sequences $\chi$ and $U$ are independent, so the law of
+$(\chi,U)$ is the product of their laws, and the same holds for $(\theta\chi,\theta U)$. By Lemma~\ref{lem:chi}(a),
+$\theta\chi$ has the law of $\chi$. Since the $U_{i,k}$ are independent and identically distributed, $\theta U$ has the
+law of $U$. Hence $(\theta\chi,\theta U)$ has the law of $(\chi,U)$, and $\theta X$ has the law of $X$.
+
+\emph{1-dependence.} Fix $t\in\mathbb Z$. We show that $\sigma(X_s:\ s\le t-1)$ and $\sigma(X_s:\ s\ge t+1)$ are
+independent. For $n\ge L$ let $X^-_n=(X_s)_{t-n\le s\le t-1}$ and $X^+_n=(X_s)_{t+1\le s\le t+n}$. The
+$\sigma$-fields $\sigma(X^-_n)$ increase with $n$, so their union is a $\pi$-system, and it generates
+$\sigma(X_s:\ s\le t-1)$. The same holds on the right. By the $\pi$-$\lambda$ theorem it suffices to show that
+$X^-_n$ and $X^+_n$ are independent for each $n\ge L$. They take finitely many values, so it suffices to show
+\begin{equation}\label{eq:factor}
+\Pp(X^-_n=a,\ X^+_n=b)=\Pp(X^-_n=a)\,\Pp(X^+_n=b)
+\end{equation}
+for all values $a=(a_s)_{t-n\le s\le t-1}$ and $b=(b_s)_{t+1\le s\le t+n}$, with $a_s,b_s\in\mathbb G^L$.
+
+For $i\in\mathbb Z$ let
+\[
+J^-_i=\{k:\ 0\le k\le L-1,\ t-n\le i+k\le t-1\},\quad J^+_i=\{k:\ 0\le k\le L-1,\ t+1\le i+k\le t+n\},
+\]
+the positions of the shares of $S_i$ that appear in $X^-_n$ and in $X^+_n$. They are disjoint, and both are empty
+unless $t-n-L+1\le i\le t+n$. Since the $k$-th coordinate of $X_s$ is $S_{s-k,k}$, the event in~\eqref{eq:factor} is
+\[
+\bigcap_{i}\Bigl\{S_{i,k}=(a_{i+k})_k\ \text{for }k\in J^-_i,\ \ S_{i,k}=(b_{i+k})_k\ \text{for }k\in J^+_i\Bigr\}.
+\]
+Let $J_i=J^-_i\cup J^+_i$. We claim that $J_i=\{0,\dots,L-1\}$ exactly when $i\in I^-\cup I^+$, where
+$I^-=\{i:\ t-n\le i\le t-L\}$ and $I^+=\{i:\ t+1\le i\le t+n-L+1\}$. If $i\in I^-$, then $t-n\le i+k\le t-1$ for all
+$k$, so $J^-_i$ is full; similarly $J^+_i$ is full for $i\in I^+$. Conversely, let $J_i$ be full. If both $J^-_i$ and
+$J^+_i$ are nonempty, then $i\le t-1$ and $i+L-1\ge t+1$, so $k=t-i$ lies in $\{0,\dots,L-1\}$; but $i+k=t$, so
+$k\notin J_i$, a contradiction. So $J^-_i$ or $J^+_i$ is full, and then $i\in I^-$ or $i\in I^+$.
+
+For $i\in I^-$ put $\alpha_i=\sum_k(a_{i+k})_k$, and for $i\in I^+$ put $\beta_i=\sum_k(b_{i+k})_k$. By
+Lemma~\ref{lem:shares}, almost surely
+\[
+\Pp\bigl(X^-_n=a,\ X^+_n=b\bigm|\chi\bigr)=c_0\prod_{i\in I^-}\mathbf 1[\chi_i=\alpha_i]\prod_{i\in I^+}\mathbf
+1[\chi_i=\beta_i],
+\]
+where $c_0=4^{-(L-1)(|I^-|+|I^+|)}\prod_{i\notin I^-\cup I^+}4^{-|J_i|}$ does not depend on $a$, $b$ or $\chi$. Taking
+expectations,
+\[
+\Pp\bigl(X^-_n=a,\ X^+_n=b\bigr)=c_0\,\Pp\bigl(\chi_i=\alpha_i\ \forall i\in I^-,\ \chi_i=\beta_i\ \forall i\in
+I^+\bigr).
+\]
+Since $I^-\subseteq(-\infty,t-L]$ and $I^+\subseteq[t+1,\infty)$, Lemma~\ref{lem:chi}(c) shows that the right side
+equals $c_0\,\gamma^-(a)\,\gamma^+(b)$, with $\gamma^-(a)=\Pp(\chi_i=\alpha_i\ \forall i\in I^-)$ and
+$\gamma^+(b)=\Pp(\chi_i=\beta_i\ \forall i\in I^+)$. Summing over $b$, then over $a$, then over both,
+\[
+\begin{gathered}
+\Pp(X^-_n=a)=c_0\gamma^-(a)\sum_b\gamma^+(b),\qquad\Pp(X^+_n=b)=c_0\gamma^+(b)\sum_a\gamma^-(a),\\
+1=c_0\sum_a\gamma^-(a)\sum_b\gamma^+(b).
+\end{gathered}
+\]
+Multiplying the first two identities and using the third gives $\Pp(X^-_n=a)\Pp(X^+_n=b)=c_0\gamma^-(a)\gamma^+(b)$,
+which is~\eqref{eq:factor}. For $L=1$ the argument applies without change; then $I^-\cup I^+$ contains every $i$ with
+$J_i\ne\emptyset$, and $c_0=1$.
+\end{proof}
+
+\section{The product of the layers and its real encoding}\label{sec:product}
+
+For each $L\ge1$ take the ingredients of Section~\ref{sec:layer}: sequences $\zeta^{(L,0)},\dots,\zeta^{(L,L-1)}$ with law
+$\mathbf H$ and uniform variables $U^{(L)}=(U^{(L)}_{i,k})$. Take all of them independent, over all $L$, on one
+probability space; it exists as a countable product of probability spaces. Let $\chi^{(L)}$, $S^{(L)}_{i,k}$ and
+$X^{(L)}$ be the objects~\eqref{eq:chi}, \eqref{eq:shares} and~\eqref{eq:layer} built from them. Let
+\[
+\mathcal S=\prod_{L\ge1}\mathbb G^L,
+\]
+with the product of the discrete $\sigma$-fields, and put $W_t=(X^{(L)}_t)_{L\ge1}\in\mathcal S$ for $t\in\mathbb Z$.
+
+\begin{lemma}\label{lem:product}
+The sequence $W=(W_t)_{t\in\mathbb Z}$ is strictly stationary and 1-dependent.
+\end{lemma}
+
+\begin{proof}
+Let $\xi^{(L)}=(\chi^{(L)},U^{(L)})$. The pairs $\xi^{(L)}$, $L\ge1$, are independent, since $\chi^{(L)}$ is a function
+of $\zeta^{(L,0)},\dots,\zeta^{(L,L-1)}$. The proof of Proposition~\ref{prop:layer} shows that $\theta\xi^{(L)}$ has the
+law of $\xi^{(L)}$, where $\theta$ acts by $(\theta\chi^{(L)},\theta U^{(L)})$. So $(\theta\xi^{(L)})_{L\ge1}$ has
+independent coordinates with the same laws as those of $(\xi^{(L)})_{L\ge1}$, and the two families have the same joint
+law. Since $W=\Psi((\xi^{(L)})_{L\ge1})$ for a measurable map $\Psi$ with $\theta W=\Psi((\theta\xi^{(L)})_{L\ge1})$,
+$W$ is strictly stationary.
+
+Fix $t$. Let $\mathcal L_L=\sigma(X^{(L)}_s:\ s\le t-1)$ and $\mathcal R_L=\sigma(X^{(L)}_s:\ s\ge t+1)$. By
+Proposition~\ref{prop:layer}, $\mathcal L_L$ and $\mathcal R_L$ are independent. The $\sigma$-fields
+$\sigma(X^{(L)})$, $L\ge1$, are independent. Let $A_L\in\mathcal L_L$ and $B_L\in\mathcal R_L$ for $L\le n$. Then
+\[
+\Pp\Bigl(\bigcap_{L\le n}(A_L\cap B_L)\Bigr)=\prod_{L\le n}\Pp(A_L)\Pp(B_L)
+=\Pp\Bigl(\bigcap_{L\le n}A_L\Bigr)\Pp\Bigl(\bigcap_{L\le n}B_L\Bigr).
+\]
+The sets $\bigcap_{L\le n}A_L$, over all $n$ and all choices, form a $\pi$-system generating
+$\sigma(W_s:\ s\le t-1)=\bigvee_L\mathcal L_L$; similarly on the right. By the $\pi$-$\lambda$ theorem,
+$\sigma(W_s:\ s\le t-1)$ and $\sigma(W_s:\ s\ge t+1)$ are independent.
+\end{proof}
+
+\emph{The encoding.} The map $p(L,k)=L(L-1)/2+k$, for $L\ge1$ and $0\le k\le L-1$, is a bijection onto
+$\{0,1,2,\dots\}$: for fixed $L$ it takes the values $L(L-1)/2,\dots,L(L+1)/2-1$. For $w=(w^{(L)})_{L\ge1}\in\mathcal S$
+and $p=p(L,k)$ let $d_p(w)=w^{(L)}_k\in\{0,1,2,3\}$, the $k$-th coordinate of $w^{(L)}$ read as an integer. Define
+\begin{equation}\label{eq:iota}
+\iota(w)=\sum_{p\ge0}d_p(w)\,5^{-p-1}\in\bigl[0,\tfrac34\bigr],
+\end{equation}
+and for $p\ge0$ define the digit map $\delta_p:\mathbb R\to\{0,1,2,3,4\}$ by
+$\delta_p(x)=\lfloor5^{p+1}x\rfloor-5\lfloor5^px\rfloor$. It is Borel, and it takes values in $\{0,\dots,4\}$ because
+$5\lfloor5^px\rfloor\le\lfloor5^{p+1}x\rfloor<5\lfloor5^px\rfloor+5$.
+
+\begin{lemma}\label{lem:encode}
+The map $\iota:\mathcal S\to\mathbb R$ is measurable, and $\delta_p(\iota(w))=d_p(w)$ for all $w\in\mathcal S$ and
+$p\ge0$. In particular $\iota$ is injective.
+\end{lemma}
+
+\begin{proof}
+The partial sums of~\eqref{eq:iota} depend on finitely many coordinates of $w$, so they are measurable, and $\iota$ is
+their pointwise limit. For $n\ge0$,
+\[
+5^n\iota(w)=\sum_{p<n}d_p(w)5^{n-p-1}+\sum_{p\ge n}d_p(w)5^{n-p-1}.
+\]
+The first sum is an integer $V_n$. The second lies in $[0,3\sum_{e\ge1}5^{-e}]=[0,\frac34]$. So
+$\lfloor5^n\iota(w)\rfloor=V_n$. Since $V_{p+1}=5V_p+d_p(w)$, we get $\delta_p(\iota(w))=V_{p+1}-5V_p=d_p(w)$.
+\end{proof}
+
+Define the real sequence
+\begin{equation}\label{eq:X}
+X_t=\iota(W_t)\qquad(t\in\mathbb Z),
+\end{equation}
+and for $h\ge1$ define $\Phi_h:\mathbb R^h\to\mathbb G$ by
+\begin{equation}\label{eq:Phi}
+\Phi_h(x_0,\dots,x_{h-1})=\sum_{k=0}^{h-1}\delta_{p(h,k)}(x_k)\pmod 4 .
+\end{equation}
+It is Borel and takes values in the four-element set $\mathbb G$.
+
+\begin{proposition}\label{prop:X}
+The sequence $X=(X_t)_{t\in\mathbb Z}$ is strictly stationary and 1-dependent, with values in $[0,\frac34]$. For every
+$h\ge1$ and $i\in\mathbb Z$, $\Phi_h(X_{[i,i+h)})=\chi^{(h)}_i$. Almost surely
+$\Phi_h(X_{[i,i+h)})\ne\Phi_h(X_{[i+h,i+2h)})$ for every $h\ge1$ and every $i\in\mathbb Z$.
+\end{proposition}
+
+\begin{proof}
+The map $\iota$ is measurable (Lemma~\ref{lem:encode}) and is applied at each time. So $\theta X$ is the image of
+$\theta W$ under the same map as $X$ is of $W$, and $X$ is strictly stationary by Lemma~\ref{lem:product}. Also
+$\sigma(X_s:\ s\le t-1)\subseteq\sigma(W_s:\ s\le t-1)$ and $\sigma(X_s:\ s\ge t+1)\subseteq\sigma(W_s:\ s\ge t+1)$, so
+$X$ is 1-dependent. By Lemma~\ref{lem:encode}, $\delta_{p(h,k)}(X_{i+k})=d_{p(h,k)}(W_{i+k})$, the $k$-th coordinate of
+$X^{(h)}_{i+k}$. Comparing~\eqref{eq:Phi} with~\eqref{eq:decoder} gives
+$\Phi_h(X_{[i,i+h)})=D_h(X^{(h)}_{[i,i+h)})=\chi^{(h)}_i$ by~\eqref{eq:decode}. The last statement follows from
+Lemma~\ref{lem:chi}(b) for each $h$, and there are countably many $h$ and $i$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $X$ be the sequence~\eqref{eq:X}. By Proposition~\ref{prop:X} it is strictly stationary and 1-dependent, with values
+in $[0,\frac34]\subseteq[0,1]$. By Section~\ref{sec:intro}, $\psi(n)=0$ for $n\ge2$.
+
+Suppose that $Y$ is a strictly stationary irreducible real Markov chain and $f:\mathbb R\to\mathbb R$ is Borel, and
+that $(f(Y_k))_{k\in\mathbb Z}$ has the same law as $X$. Let $h\ge1$ be given by Lemma~\ref{lem:small} for $Y$. Define
+$F:\mathbb R^h\to\mathbb G$ by $F(y_0,\dots,y_{h-1})=\Phi_h(f(y_0),\dots,f(y_{h-1}))$. It is Borel and takes values in
+the four-element set $\mathbb G$. By Proposition~\ref{prop:repeat},
+\[
+\Pp\bigl(\Phi_h(f(Y_0),\dots,f(Y_{h-1}))=\Phi_h(f(Y_h),\dots,f(Y_{2h-1}))\bigr)>0 .
+\]
+This event is determined by $(f(Y_0),\dots,f(Y_{2h-1}))$, which has the same law as $(X_0,\dots,X_{2h-1})$. Hence
+$\Pp(\Phi_h(X_{[0,h)})=\Phi_h(X_{[h,2h)}))>0$. This contradicts Proposition~\ref{prop:X}. So no such $Y$ and $f$ exist.
+Every strictly stationary Harris recurrent Markov chain is irreducible (Section~\ref{sec:intro}), so $X$ is not
+representable as an instantaneous function of a strictly stationary Harris recurrent Markov chain. \qed
+
+\begin{remark}\label{rem:scope}
+The law of $X_0$ has no atoms. For $L\ge2$ the coordinate $0$ of $X^{(L)}_0$ is $S^{(L)}_{0,0}=U^{(L)}_{0,0}$, which is
+uniform on $\mathbb G$, and these variables are independent over $L$. So for every $w\in\mathcal S$ and $n\ge1$,
+$\Pp(W_0=w)\le4^{-n}$, hence $\Pp(W_0=w)=0$; since $\iota$ is injective, $\Pp(X_0=x)=0$ for every $x\in\mathbb R$. In
+particular $X$ takes uncountably many values. Whether a 1-dependent sequence with finitely or countably many values can
+fail to be representable is not settled here.
+\end{remark}
+
+\begin{remark}\label{rem:product}
+The product over all $L$ is needed because the block length $h$ of Proposition~\ref{prop:repeat} depends on the chain.
+The layer $X^{(L)}$ alone, encoded into $\mathbb R$, rules out the chains for which the conclusion of
+Proposition~\ref{prop:repeat} holds with $h=L$, by the argument above.
+\end{remark}
+
+\section*{Code and data availability}
+The paper uses no data, code or computation.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2 December 2026 a Codex
+agent (OpenAI), working on a list of open problems, proposed the construction of Sections~\ref{sec:layer}
+and~\ref{sec:product} and the proof of Theorem~\ref{thm:main}, and other Codex agents read it. Claude agents (Claude
+Opus~5.5, Anthropic) checked it independently and wrote the paper in Claude Code. The question answered here is
+Bradley's~\cite[Section~3.3, Question~6]{Bra05}, first posed by Berbee and Bradley~\cite{BB84}. The earlier
+constructions of mixing stationary sequences without such a representation are due to Berbee and
+Bradley~\cite{BB84} and Bradley~\cite{Bra93}. The 1-dependent 4-coloring used in Section~\ref{sec:layer} is due to
+Holroyd and Liggett~\cite[Theorem~1]{HL}, and the small-set theorem used in Section~\ref{sec:markov} is from Meyn and
+Tweedie~\cite[Theorem~5.2.2]{MT}. The author chose the line of problems and directed the work, and is responsible for
+every mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+$(\Omega,\mathcal F,\Pp)$, $\mathbb E$ & probability space; expectation\\
+$\mathcal R$ & Borel $\sigma$-field of $\mathbb R$\\
+$\theta$ & shift, $(\theta a)_i=a_{i+1}$; on $U$, $(\theta U)_{i,k}=U_{i+1,k}$\\
+$\mathcal F_a^b$ & $\sigma(X_k:\ a\le k\le b)$\\
+$\psi(\mathcal A,\mathcal B)$, $\psi(n)$ & $\psi$-dependence coefficient of two $\sigma$-fields; of $X$ at lag $n$\\
+$y_{[a,b)}$ & block $(y_a,\dots,y_{b-1})$\\
+$Y$, $\mu$ & strictly stationary real Markov chain; law of $Y_0$\\
+$\mathbb N$, $y=(y_n)_{n\ge1}$ & $\{1,2,\dots\}$; point of $\mathbb R^{\mathbb N}$\\
+$\kappa(x,\cdot)$ & regular conditional distribution of $(Y_1,Y_2,\dots)$ given $Y_0=x$\\
+$K$, $K^n$, $\mu K^n$ & transition kernel of $Y$; its $n$-step kernel; the measure $\int\mu(dx)K^n(x,\cdot)$\\
+$\mathbf Q_x$ & law of the chain with kernel $K$ started at $x$\\
+$N$, $N'$, $E_0$, $E_1$ & null sets and full sets of Lemmas~\ref{lem:kappa} and~\ref{lem:absorbing}; $E_1$ is absorbing\\
+$K_1$, $\mu_1$, $\varphi$ & restrictions of $K$ and $\mu$ to $E_1$; maximal irreducibility measure of $K_1$\\
+$\tau_B$ & first time $n\ge1$ at which a chain is in $B$\\
+$h$, $C$, $\nu$, $\varepsilon$ & block length, small set, minorizing probability and constant of Lemma~\ref{lem:small}\\
+$\eta$ & positive function in the proof of Lemma~\ref{lem:small}\\
+$m$, $\lambda$ & integer and measure given by~\cite[Theorem~5.2.2]{MT}; $h=m$\\
+$\Lambda$, $\ell$, $F$ & finite label set; a label; Borel labelling of $h$-blocks\\
+$A_\ell$, $\rho$, $\rho_\ell$ & labelled $h$-step kernel; laws $\mu(dx)K^h(x,dy)$ and $\mu(dx)A_\ell(x,dy)$\\
+$g_\ell$, $N_H$, $H$ & Radon--Nikodym densities; their exceptional set; bridge label probabilities~\eqref{eq:H}\\
+$E_2$ & set where~\eqref{eq:Adens} holds\\
+$p$, $G$, $\varpi_\ell$ & probability of equal consecutive labels; nonnegative Borel functions in the proof of Proposition~\ref{prop:repeat}\\
+$a_\ell$, $b_\ell$, $T$, $M$, $N_\ell$, $I$ & incoming and outgoing label masses, incoming label set, labelled edge law, null
+sets and the integral of Lemma~\ref{lem:labels}\\
+$\mathbb G$ & the group $\mathbb Z/4\mathbb Z=\{0,1,2,3\}$\\
+$\zeta$, $\mathbf H$ & 4-coloring of Theorem~\ref{thm:HL}; its law\\
+$L$, $r$, $j$ & layer order; residue and quotient in $i=r+jL$\\
+$\zeta^{(r)}$, $\zeta^{(L,r)}$ & independent copies of $\zeta$ (in one layer; in layer $L$)\\
+$\Gamma$, $z$, $z'$ & interleaving map; its argument; the rearranged argument in Lemma~\ref{lem:chi}\\
+$\chi$, $\chi^{(L)}$ & interleaved coloring~\eqref{eq:chi}; that of layer $L$\\
+$U_{i,k}$, $U_i$, $U^{(L)}$ & uniform variables on $\mathbb G$; the vector $(U_{i,0},\dots,U_{i,L-2})$; those of layer $L$\\
+$S_i$, $S_{i,k}$ & share vector~\eqref{eq:shares} and its $k$-th share\\
+$\Delta(c)$, $\sigma_c$ & vectors in $\mathbb G^L$ with sum $c$; bijection $\mathbb G^{L-1}\to\Delta(c)$\\
+$X^{(L)}$, $D_L$ & layer of order $L$~\eqref{eq:layer}; decoder~\eqref{eq:decoder}\\
+$v_k$ & $k$-th coordinate of $v\in\mathbb G^L$\\
+$q_r$, $\mathcal L_r$, $\mathcal R_r$ & index and left and right families in Lemma~\ref{lem:chi}(c)\\
+$X^\pm_n$, $J^\pm_i$, $J_i$, $I^\pm$, $c_0$, $\alpha_i$, $\beta_i$, $\gamma^\pm$ & windows, share positions, full sites and
+factors in the proof of Proposition~\ref{prop:layer}\\
+$\Phi$, $\Psi$, $\xi^{(L)}$ & measurable maps producing $X^{(L)}$ and $W$; ingredients $(\chi^{(L)},U^{(L)})$ of layer $L$\\
+$\mathcal L_L$, $\mathcal R_L$ & left and right $\sigma$-fields of layer $L$ in Lemma~\ref{lem:product}\\
+$\mathcal S$, $W_t$ & product alphabet $\prod_{L\ge1}\mathbb G^L$; product of the layers at time $t$\\
+$p(L,k)$, $d_p$ & enumeration of coordinates; $p$-th digit of a point of $\mathcal S$\\
+$\iota$, $\delta_p$, $V_n$ & base-$5$ encoding~\eqref{eq:iota}; digit maps; integer parts in Lemma~\ref{lem:encode}\\
+$X$, $\Phi_h$ & the sequence~\eqref{eq:X} of Theorem~\ref{thm:main}; its block decoder~\eqref{eq:Phi}\\
+$f$ & Borel function in a representation $(f(Y_k))$\\
+\bottomrule
+\end{longtable}
+
+\begin{thebibliography}{99}
+\bibitem{BB84} H.~C.~P. Berbee and R.~C. Bradley, \emph{A limitation of Markov representation for stationary
+processes}, Stochastic Process. Appl. \textbf{18} (1984), 33--45, \url{https://doi.org/10.1016/0304-4149(84)90159-5}.
+\bibitem{Bra93} R.~C. Bradley, \emph{An addendum to ``A limitation of Markov representation for stationary
+processes''}, Stochastic Process. Appl. \textbf{47} (1993), 159--166, \url{https://doi.org/10.1016/0304-4149(93)90102-A}.
+\bibitem{Bra05} R.~C. Bradley, \emph{Basic properties of strong mixing conditions. A survey and some open questions},
+Probab. Surv. \textbf{2} (2005), 107--144, \url{https://doi.org/10.1214/154957805100000104}; \arxiv{math/0511078}.
+\bibitem{dV} V.~de~Valk, \emph{Hilbert space representations of $m$-dependent processes}, Ann. Probab.
+\textbf{21} (1993), no.~3, 1550--1570, \url{https://doi.org/10.1214/aop/1176989130}.
+\bibitem{HL} A.~E. Holroyd and T.~M. Liggett, \emph{Finitely dependent coloring}, Forum Math. Pi \textbf{4} (2016),
+e9, \url{https://doi.org/10.1017/fmp.2016.7}; \arxiv{1403.2448}.
+\bibitem{MT} S.~Meyn and R.~L. Tweedie, \emph{Markov Chains and Stochastic Stability}, 2nd ed., Cambridge University
+Press, Cambridge, 2009, \url{https://doi.org/10.1017/CBO9780511626630}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
