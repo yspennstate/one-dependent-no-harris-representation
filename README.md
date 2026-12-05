@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24865933
+
 Berbee and Bradley asked, and Bradley recorded as Question 6 of his 2005 survey of strong mixing conditions, whether
 there is a strictly stationary ψ-mixing, or even 1-dependent, sequence that is not an instantaneous function of any
 strictly stationary Harris recurrent Markov chain. The paper answers this in the 1-dependent form: it constructs a
